@@ -127,10 +127,22 @@
             }
         }
 
+        const expansionList = ["Base", "Intrigue", "Prosperity", "Dark Ages", "Renaissance", "Hinterlands", "Nocturne", "Empires"]
+        const expansion1 = Math.floor(Math.random() * expansionList.length);
+        let expansion2 = Math.floor(Math.random() * expansionList.length);
+        let expansion3 = Math.floor(Math.random() * expansionList.length);
+        while (expansion2 === expansion1) {
+            expansion2 = Math.floor(Math.random() * expansionList.length);
+        }
+        while (expansion3 === expansion2 || expansion3 === expansion1) {
+            expansion3 = Math.floor(Math.random() * expansionList.length);
+        }
+        const pickedExpansions = [expansionList[expansion1], expansionList[expansion2], expansionList[expansion3]];
+
         let output = `Cards to pick per expansion:\n`;
         
         cardsPerExpansion.forEach((count, index) => {
-            output += `Expansion ${index + 1}: ${count} cards\n`;
+            output += `${pickedExpansions[index]}: ${count} cards\n`;
         });
 
         // Horizontal Cards
